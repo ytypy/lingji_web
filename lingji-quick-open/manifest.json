@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "灵畿快捷入口",
+  "version": "0.1.0",
+  "description": "点击即新建一个已登录的灵畿科研平台标签页",
+  "permissions": [
+    "storage",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://rdcloud.4c.hq.cmcc/*",
+    "http://oa.hq.cmcc/*",
+    "http://rms.hq.cmcc/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "新建灵畿标签页 (Alt+Shift+L)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://rdcloud.4c.hq.cmcc/*"
+      ],
+      "js": [
+        "lib.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "open-lingji": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "新建灵畿标签页"
+    }
+  }
+}

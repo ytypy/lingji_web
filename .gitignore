@@ -1,0 +1,9 @@
+# Machine-generated Edge Native Messaging manifest
+lingji-quick-open/helper/com.lingji.quickopen.helper.json
+
+# OS / editor / tool artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+node_modules/
